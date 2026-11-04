@@ -1,0 +1,6 @@
+# Symlinked feature data, created by ../link_data.sh. These point into the
+# pipeline repo and are machine-local; the vendored reference in inst/extdata is
+# the only data that belongs in git. Both disappear when the feature tier becomes
+# a companion data package.
+/data
+/results

@@ -1,0 +1,57 @@
+Package: yeastannot
+Title: Reference Annotation and Variant Features for Saccharomyces cerevisiae
+Version: 0.0.0.9000
+Authors@R:
+    person("James", "Boocock", email = "sfk2001@gmail.com", role = c("aut", "cre"))
+Description: Genome annotation and variant-effect features for S. cerevisiae,
+    built on SGD release R64-5-1. Provides transcript-to-gene maps, CDS bounds,
+    intron, promoter and imputed UTR ranges, a predictCoding() driver and
+    noncoding classification, plus readers for conservation (phyloP, phastCons,
+    332-species alignments), structure (AlphaFold RSA, FoldX), protein language
+    models (ESM2, ESM1b, Evo2), PROVEAN, InterPro domains, YeTFaSCo motif
+    disruption, population allele frequencies and the 1011/3000-isolate clades.
+    Split out of the baseeditor package in October 2026; the annotation here is
+    generic to the organism and carries nothing specific to base editing.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1.0)
+Imports:
+    AnnotationDbi,
+    BiocGenerics,
+    Biostrings,
+    data.table,
+    dplyr,
+    GenomeInfoDb,
+    GenomicFeatures,
+    GenomicRanges,
+    IRanges,
+    magrittr,
+    methods,
+    qs2,
+    readr,
+    rtracklayer,
+    S4Vectors,
+    stats,
+    stringr,
+    tibble,
+    tidyr,
+    utils,
+    VariantAnnotation
+Suggests:
+    ape,
+    GO.db,
+    BSgenome,
+    BSgenome.Scerevisiae.UCSC.sacCer3,
+    cubar,
+    epitools,
+    org.Sc.sgd.db,
+    parallel,
+    phangorn,
+    purrr,
+    readxl,
+    testthat (>= 3.0.0),
+    txdbmaker
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
