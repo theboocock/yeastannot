@@ -125,7 +125,7 @@ load_synonymous_codon_scores <- function(
   res$delta_gc <- res$gc_alt - res$gc_ref
 
   # Codon position and absolute position
-  stopifnot("PROTEINLOC missing from variant table — was annotation_pc_tracker.R run?" =
+  stopifnot("PROTEINLOC missing from variant table — was ref_pc_tracker.R run?" =
               "PROTEINLOC" %in% names(sub_df))
   res$codon_position <- vapply(sub_df$PROTEINLOC, function(x) {
     if (length(x) == 0L) NA_real_ else mean(as.integer(x))
