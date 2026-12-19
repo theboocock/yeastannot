@@ -4,7 +4,8 @@
 ## No analysis script should ever contain a path to a data file again -- that is
 ## the point. `grep -rn 'data/' analysis/` returning nothing is the test.
 ##
-## ROOTS. Two, because artifacts split into two lifetimes (see data_registry.R):
+## There are two roots, because artifacts split into two lifetimes (see
+## data_registry.R):
 ##
 ##   screen     moves with the analysis that reports it
 ##   reference  shared across screens, and external alongside it

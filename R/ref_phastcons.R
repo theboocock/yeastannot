@@ -1,5 +1,3 @@
-## load_phastcons.R
-##
 ## Load per-base phastCons 7-way scores from BigWig and join to variants
 ## via interval overlap.
 ##

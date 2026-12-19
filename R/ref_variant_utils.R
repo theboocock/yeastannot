@@ -1,5 +1,3 @@
-## annotation_variant_utils.R
-##
 ## Utility functions for variant annotation:
 ##   - obtain_variant_ids_for_matching() — build vcf/protein ID columns + lookup tables
 ##   - screen_human_yeast_variant_maps() — filter to CBE-relevant variants
@@ -247,13 +245,10 @@ enrichment_test <- function(df, target, baseline, type = "consequence") {
 
 ## ---- full-export container accessors --------------------------------------
 ##
-## Moved here from full_cbe_export_table.R on 2026-10-21, unchanged. They were the
-## only reason ten annotation and loader files reached back into the screen-side
-## export builder, which made the dependency look circular. They are not screen
-## code: build_full_variant_lookups() calls only build_protein_lookup_allele(),
-## build_protein_lookup() and build_vcf_lookup(), all three defined above in this
-## file. Moving a function between files in one package is invisible to
-## devtools::load_all(); nothing about behaviour changes.
+## These belong on the annotation side, not the screen side: ten annotation and
+## loader files use them, and build_full_variant_lookups() calls nothing beyond
+## build_protein_lookup_allele(), build_protein_lookup() and build_vcf_lookup(),
+## all three defined above in this file.
 
 #' Convert a data.frame or list to a full export container.
 #'

@@ -1,4 +1,3 @@
-## load_biogrid.R
 ## Loads a BioGRID yeast tab3 TSV and aggregates per-gene PPI metrics.
 ##
 ## Source TSV: produced by the curl/unzip step in tools/biogrid/01_download.sh

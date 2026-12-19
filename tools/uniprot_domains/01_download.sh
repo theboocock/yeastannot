@@ -3,13 +3,13 @@
 # data/interpro/yeast_uniprot_domains.tsv (has_strict_domain_hit: load_interpro(),
 # R/feat_interpro.R; also read directly by ms_final5/freeze/10).
 #
-# THE RELEASE THE PAPER USED IS 2026_01 (28-Jan-2026), from the download date
+# The release the paper used is 2026_01 (28-Jan-2026), from the download date
 # 2026-04-06: 2026_01 was current from 28-Jan-2026 until 2026_02 on 10-Jun-2026
 # (stated dates, ftp.uniprot.org/pub/databases/uniprot/previous_releases/release-*/
-# relnotes.txt). Identified 2026-11-19.
+# relnotes.txt).
 #
-# IT CANNOT BE PINNED BY URL, unlike BioGRID. The REST stream endpoint only ever serves
-# the CURRENT release; UniProt's archived releases are full flat files, not this field
+# Unlike BioGRID, it cannot be pinned by URL. The REST stream endpoint only ever serves
+# the current release; UniProt's archived releases are full flat files, not this field
 # selection. So a re-run gets today's release, and this script does two things about it:
 # it records the release it actually received (the X-UniProt-Release header) beside the
 # output, and it checks the result against the paper's copy, warning -- not failing -- if

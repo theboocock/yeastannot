@@ -1,5 +1,3 @@
-## load_evo2.R
-##
 ## Load Evo2 zero-shot variant scores and join to cbe_data_annot_id.
 ##
 ## Canonical output: results/evo2/variants_scored.csv

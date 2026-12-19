@@ -1,9 +1,9 @@
-# DEPRECATED 2026-05-18: superseded by load_esm(preset = "proteome_scan").
-# The proteome-wide masked-marginal aggregator already emits a correct
-# per-variant `min_llr` that flows through join_esm() as `esm_score_min`,
-# so this in-session patch is no longer needed. Kept as a no-op so existing
-# `source("R/patch_esm_score_min.R")` calls don't break; remove callers when
-# convenient.
+# Deprecated: superseded by load_esm(preset = "proteome_scan"). The proteome-wide
+# masked-marginal aggregator already emits a correct per-variant `min_llr` that
+# flows through join_esm() as `esm_score_min`, so this in-session patch is no
+# longer needed. The body is kept behind `if (FALSE)` so that anything still
+# sourcing this file gets a no-op rather than an error; remove the callers and
+# then this file.
 if (FALSE) {
 local({
   cache_path <- ya_cache("esm2_nonsynonymous_scores_screen.qs")
@@ -52,4 +52,4 @@ local({
   }
   invisible(NULL)
 })
-}  # end DEPRECATED if (FALSE)
+}  # end of the disabled body

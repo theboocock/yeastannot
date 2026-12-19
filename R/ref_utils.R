@@ -1,5 +1,3 @@
-## annotation_utils.R
-##
 ## Shared utility functions for variant annotation and data table derivation.
 
 #' Report the coverage of an annotation join.
@@ -185,8 +183,8 @@ apply_shared_annotation_joins_df <- function(
       costanzo[, c("GENEID", "costanzo_ypd_fitness", "costanzo_gal_fitness", "costanzo_is_ts_allele")],
       by = c("model_gene_id" = "GENEID")
     )
-    # Imputation moved below the essential join — see "essential-gated costanzo
-    # imputation" block.
+    # Imputation happens below the essential join — see the "essential-gated
+    # costanzo imputation" block.
   }
 
   if (!is.null(codonfm)) {
@@ -319,10 +317,9 @@ apply_shared_annotation_joins_df <- function(
 
 ## ---- cache staleness -------------------------------------------------------
 ##
-## Moved here from cache.R on 2026-10-21, unchanged. Eleven annotation and loader
-## files call it, while cache.R itself calls six of those files' save_* functions,
-## so the two formed a cycle rather than a dependency. With these 15 lines on this
-## side the direction flips and the cycle is gone.
+## Eleven annotation and loader files ask whether their cache is older than its
+## source, so the check lives here with the other shared helpers rather than in
+## any one of them.
 
 #' Check if a cache file is older than its source file.
 #'

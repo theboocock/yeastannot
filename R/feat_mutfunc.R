@@ -1,5 +1,3 @@
-## load_mutfunc.R
-##
 ## Loaders for mutfunc_v2 functional consequence annotations.
 ## Four data types are loaded and pre-processed for joining into cbe_data_annot_id$df:
 ##
@@ -271,15 +269,15 @@ save_mutfunc_screen <- function(mutfunc_screen,
   for (nm in names(saves)) {
     if (is.null(saves[[nm]])) next
     path <- file.path(cache_dir, paste0(nm, screen_cache_suffix, ".qs"))
-    ## NEVER CACHE AN EMPTY SCREEN. A screened table is mutfunc restricted to the
+    ## Never cache an empty screen. A screened table is mutfunc restricted to the
     ## caller's variants, so zero rows means the variant set carried no usable
     ## gene_aa_id / vcf_id -- a fault in the caller, not a result. Writing it is
     ## worse than failing: load_mutfunc_sift() then finds a cache newer than
     ## sift.tab.gz, returns the empty table, and every SIFT and ddG column comes
-    ## out NA with no error raised anywhere. That is exactly what happened on
-    ## 2026-10-21, when three aborted runs left 0-row screens behind and the next
-    ## successful build inherited them, silently losing SIFT on 768 of 1,204
-    ## coding rows and all exp/mod ddG.
+    ## out NA with no error raised anywhere. That has happened: three aborted runs
+    ## left 0-row screens behind, the next successful build inherited them, and
+    ## SIFT was silently lost on 768 of 1,204 coding rows along with all exp/mod
+    ## ddG.
     if (nrow(saves[[nm]]) == 0L) {
       warning("refusing to cache an empty screen: ", nm, " has 0 rows, so the ",
               "variant set matched nothing. Not writing ", path,
@@ -460,5 +458,5 @@ load_mutfunc <- function(full_table = NULL, screen_cache_suffix = "") {
   raw
 }
 
-## NULL-coalescing operator (in case not already defined in this package)
+## NULL-coalescing operator, shared across the package.
 `%||%` <- function(a, b) if (!is.null(a)) a else b

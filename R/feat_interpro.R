@@ -1,5 +1,3 @@
-## load_interpro.R
-##
 ## Load UniProt-derived domain annotations for the yeast proteome and
 ## flatten feature text into one row per interval.
 

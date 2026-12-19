@@ -2,13 +2,12 @@
 # BioGRID yeast protein-protein interactions -> data/biogrid/biogrid_yeast.tab3.tsv
 # (the ppi_* columns: load_biogrid(), R/ref_biogrid.R).
 #
-# PINNED TO RELEASE 5.0.257. The 2025_jan version of this script pulled
-# BIOGRID-ORGANISM-LATEST.tab3.zip, so re-running it after the next monthly release
-# would have silently changed the annotation. The release the paper used was identified
-# on 2026-11-19 from the download date (2026-05-05; 5.0.257 was posted 2026-05-01 and
-# 5.0.258 on 2026-06-01) and then CONFIRMED: the yeast file extracted from the 5.0.257
-# archive is byte-identical to the shipped copy (sha256 below, 869,230 rows, 493,681,458
-# bytes).
+# Pinned to release 5.0.257. Pulling BIOGRID-ORGANISM-LATEST.tab3.zip instead, as an
+# earlier version of this script did, silently changes the annotation at the next
+# monthly release. The release the paper used was identified from the download date
+# (2026-05-05; 5.0.257 was posted 2026-05-01 and 5.0.258 on 2026-06-01) and then
+# confirmed: the yeast file extracted from the 5.0.257 archive is byte-identical to
+# the shipped copy (sha256 below, 869,230 rows, 493,681,458 bytes).
 #
 # Usage: bash 01_download.sh [outfile]
 set -euo pipefail

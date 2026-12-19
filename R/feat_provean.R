@@ -1,5 +1,3 @@
-## load_provean.R
-##
 ## Loader and join for PROVEAN scores.
 ##   - load_provean()        — flatten list-of-matrices to data.table with gene_pos_altaa key
 ##   - save_provean_screen() — write screened cache

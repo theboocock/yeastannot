@@ -1,5 +1,3 @@
-## annotation_yeast_population.R
-##
 ## Join yeast population allele frequencies to CBE variant tables.
 ## Two-pass strategy:
 ##   Pass 1 (SNP)  — exact vcf_id match via snp_df

@@ -1,5 +1,3 @@
-## annotation_synonymous_codon.R
-##
 ## Annotate synonymous and coding variants with codon usage metrics (TAI/CAI).
 
 #' Build per-codon TAI and CAI weight lookup tables using cubar's built-in yeast data.

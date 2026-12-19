@@ -1,20 +1,14 @@
 ## Gene Ontology for S. cerevisiae: ORF -> GO term mappings, pinnable.
 ##
-## Moved here 2026-10-21 from two places that should not have been holding it:
-##   build_gene2go()        2025_jan/R/stats_enrichment.R:17-31
-##   the snapshot builder   ms_final5/freeze/07_go_annotation.R
-##   the frozen reader      ms_final5/R/go_annotation.R
+## The snapshot exists because org.Sc.sgd.db ships a new ORF->GO mapping with every
+## Bioconductor release, twice a year, so the same script on the same input gives
+## different enrichment results on a different machine. That is a property of the
+## annotation database rather than of any one analysis, which is why the fix lives
+## here and every consumer gets it.
 ##
-## ms_final5 reimplemented build_gene2go() against a frozen dump because
-## org.Sc.sgd.db ships a new ORF->GO mapping with every Bioconductor release, twice
-## a year, so the same script on the same input gives different enrichment results
-## on a different machine. That problem is a property of the annotation database,
-## not of one manuscript, so the fix belongs here and every consumer gets it.
-##
-## run_goseq_ora() deliberately did NOT move. Its signature wants gene_scores from
-## score_weighted_binom() with GENEID/padj/z and a bias column that is n_variants or
-## a forecast_be-weighted count. That is one screen's gene-level output, not yeast
-## genomics.
+## The enrichment test itself stays on the screen side: it wants gene scores with
+## GENEID/padj/z and a bias column of per-gene variant counts, which is one screen's
+## gene-level output, not yeast genomics.
 
 .YA_GO <- new.env(parent = emptyenv())
 
@@ -36,7 +30,7 @@ snapshot_go_annotation <- function(path = NULL) {
   db   <- getExportedValue("org.Sc.sgd.db", "org.Sc.sgd.db")
   orfs <- AnnotationDbi::keys(db, keytype = "ORF")
 
-  ## NOT unique(). AnnotationDbi::select() returns one row per GO EVIDENCE CODE, so a
+  ## Not unique(). AnnotationDbi::select() returns one row per GO evidence code, so a
   ## gene annotated to the same term by three methods yields three rows, and the
   ## split() in build_gene2go() hands that term to the enrichment three times.
   ## De-duplicating changes the totals (1,654 entries -> 1,222 on a 400-gene sample)
@@ -140,8 +134,8 @@ go_terms <- function(ids = NULL, annotation = NULL) {
                       stringsAsFactors = FALSE))
   }
   tm <- if (is.null(ids)) a$terms else a$terms[a$terms$GO %in% ids, , drop = FALSE]
-  ## RETURN CLASS MUST NOT DEPEND ON THE SNAPSHOT. a$terms is whatever was serialised,
-  ## and snapshots built before 2026-10-21 stored a data.table while the current
+  ## The return class must not depend on the snapshot. a$terms is whatever was
+  ## serialised, and older snapshots stored a data.table while the current
   ## snapshot_go_annotation() builds a data.frame. Both are data.frames to `$`, so
   ## callers using tm$term never noticed -- but `tm[i, "term"]` is a character vector
   ## from one and a one-column data.table from the other, and the live GO.db branch
@@ -149,7 +143,7 @@ go_terms <- function(ids = NULL, annotation = NULL) {
   ## documented contract hold for every snapshot vintage.
   ##
   ## Two attributes have to go with the class, or the normalisation is cosmetic.
-  ## Row names: subsetting a data.frame carries the ORIGINAL row indices through,
+  ## Row names: subsetting a data.frame carries the original row indices through,
   ## subsetting a data.table renumbers from 1, and the live branch numbers from 1.
   ## .internal.selfref: as.data.frame() on a data.table leaves data.table's own
   ## pointer attached, so the result still is not identical() to the same three

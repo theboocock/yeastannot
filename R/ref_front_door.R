@@ -1,20 +1,13 @@
 ## The front door: a reference you can load from anywhere, and a variant
 ## annotator that does not assume its caller is a base-editor screen.
 ##
-## WHAT THIS REPLACES. annotated_be_coding() hardcoded
-## import.gff3("data/yeast_ref/...") and, when the TxDb was absent, saveDb() one
-## into whoever called it. Both resolve against getwd(), so the entry point only
-## worked from the pipeline repo and its failure mode elsewhere was to silently
-## grow a data/ tree. It also demanded `gUID`, `eUID` and `guide` columns, two of
-## which it never reads.
-##
-## THE GUIDE COUPLING WAS COSMETIC. gUID appears in 20 of this package's files and
+## The guide coupling is cosmetic. gUID appears in 20 of this package's files and
 ## 75 times in ref_pc_tracker.R alone, but its structure is never parsed here --
 ## every tstrsplit(gUID, "_") lives in yeastedit, where "this id encodes a
 ## protospacer and a strand" actually means something. In yeastannot it is just
-## the name of the row key, so it can be any column. tools/proteome_wide already
-## proved the capability by pushing 57,365,047 synthetic SNVs through this
-## annotator with no screen and no real guides; it just had to invent gUIDs first.
+## the name of the row key, so annotate_variants() lets it be any column and fills
+## the two that are carried but never read. tools/proteome_wide pushes 57,365,047
+## synthetic SNVs through this annotator with no screen and no real guides.
 
 .YA_REF <- new.env(parent = emptyenv())
 
@@ -142,11 +135,9 @@ ya_extdata <- function(..., required = TRUE) {
 #' variant set: `provean_screen.qs` is PROVEAN restricted to the variants you
 #' asked about, not PROVEAN. It is therefore derived, per-caller, and disposable.
 #'
-#' THE OLD BEHAVIOUR WAS `"data/cache"` RELATIVE TO getwd(), which meant the
-#' package wrote into whichever directory it happened to be called from. Running
-#' it from another tree grew a `data/cache` there; running it with that path
-#' symlinked into the pipeline repo would have written into the pipeline repo.
-#' Neither is something a library should do.
+#' The one thing this must not do is resolve relative to `getwd()`: a library
+#' that does grows a `data/cache` in whichever tree it was called from, or writes
+#' into the pipeline repo if that path happens to be symlinked there.
 #'
 #' Resolution order, first hit wins:
 #'   1. the `dir` argument
@@ -154,7 +145,7 @@ ya_extdata <- function(..., required = TRUE) {
 #'   3. `YEASTANNOT_CACHE_DIR`                  environment, for batch and cluster
 #'   4. `tools::R_user_dir("yeastannot", "cache")`   the R standard, XDG-aware
 #'
-#' SET IT PER VARIANT SET. The default is one directory per user, so two
+#' Set it per variant set. The default is one directory per user, so two
 #' different screens annotated on the same machine would overwrite each other's
 #' screened caches. Anything running more than one variant set should scope the
 #' cache explicitly, which is what the pipeline does.

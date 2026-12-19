@@ -30,21 +30,18 @@
 #'   \code{aa_pos}, \code{aa_ref}, \code{aa_alt}, \code{REFCODON},
 #'   \code{VARCODON}. When NULL, raw profiles are returned.
 #' @return list(\$features, \$long) or NULL when no profiles exist.
-## SPECIES COUNT: the overall panel spans up to 1,107 species (median 1,012 per
-## position; 980 / 890 at codon level). This is NOT the 332-genome Shen et al.
-## budding-yeast set -- that one backs phyloP_332.RDS and ref_phylop.R, a
-## different pipeline with a different species list. Do not describe these
-## features as "332-species".
+## On the species count: the overall panel spans up to 1,107 species (median 1,012
+## per position; 980 / 890 at codon level). This is not the 332-genome Shen et al.
+## budding-yeast set -- that one backs phyloP_332.RDS and ref_phylop.R, a different
+## pipeline with a different species list. Do not describe these features as
+## "332-species".
 load_yeast_alignment_features <- function(
-  ## OVERALL ONLY, by default (2026-10-21). The narrow and broad panels were last
-  ## built 2026-04-21 and exist solely as .rds; only overall was regenerated on
-  ## 2026-08-11 as .qs. Because the paths below default to .qs and the reader
-  ## silently falls back to .rds, the old defaults mixed August overall data with
-  ## April narrow/broad data behind nothing louder than a message(). Defaulting
-  ## them to NULL makes the loader return one vintage. ms_final4 already passed
-  ## NULL for both, so the manuscript was never affected; everything else was.
-  ##
-  ## Pass a path explicitly to opt back in.
+  ## The overall panel only, by default. The narrow and broad panels exist solely
+  ## as .rds from April 2026; only overall was regenerated in August as .qs.
+  ## Because the paths below default to .qs and the reader silently falls back to
+  ## .rds, defaults that named all three mixed August overall data with April
+  ## narrow/broad data behind nothing louder than a message(). NULL here means the
+  ## loader returns one vintage. Pass a path explicitly to opt back in.
   narrow_path  = NULL,
   broad_path   = NULL,
   overall_path = "results/yeast_alignments/yeast_alignment_profiles_overall.qs",

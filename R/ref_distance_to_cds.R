@@ -22,7 +22,7 @@ load_cds_bounds <- function(gff_path = ya_extdata("saccharomyces_cerevisiae_R64-
   }
   gff <- rtracklayer::import.gff3(gff_path)
 
-  # Use the existing tx_to_gene mapping logic from annotation_pc_tracker.R
+  # Use the existing tx_to_gene mapping logic from ref_pc_tracker.R
   # (mRNA Parent -> gene_id) — the SGD GFF Parent IDs on CDS records point
   # to mRNA IDs, not gene IDs, so naive parsing misses ~95% of genes.
   tx_to_gene <- build_tx_to_gene_map(gff)

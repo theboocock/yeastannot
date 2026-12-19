@@ -1,5 +1,3 @@
-## load_proteome_wide_features.R
-##
 ## Thin loaders that read the raw tool outputs directly, bypassing the screen-
 ## filtered caches (`*_screen.qs`) used by the canonical load_*() family.
 ## Used by tools/proteome_wide/ to score feature columns across the full yeast
@@ -16,7 +14,7 @@
 
 #' Proteome-wide RSA / af2_plddt from raw AlphaFold output.
 #'
-#' Bypasses `R/load_rsa.R::load_rsa()`'s screen cache; reads the raw TSV at
+#' Bypasses `R/feat_rsa.R::load_rsa()`'s screen cache; reads the raw TSV at
 #' `results/rsa/af2_rsa.tsv` (2.85M rows, proteome-wide).
 #' @return data.table with GENEID, PROTEINLOC, rsa, asa, secondary_structure,
 #'   af2_plddt
@@ -32,7 +30,7 @@ load_rsa_proteome <- function(path = "results/rsa/af2_rsa.tsv") {
 
 #' Proteome-wide yeast alignment features from raw RDS profiles.
 #'
-#' Bypasses `R/load_yeast_alignment_features.R`'s screen-position filter.
+#' Bypasses `R/ref_yeast_alignment_features.R`'s screen-position filter.
 #' Reads narrow / broad / overall profiles (2.9M rows each, proteome-wide)
 #' and merges into a wide per-residue table.
 #'
@@ -60,7 +58,7 @@ load_yeast_alignments_proteome <- function(
 #' Proteome-wide PROVEAN from raw RDS, blocklist applied.
 #'
 #' Flattens the list-of-matrices RDS to per-substitution rows. Drops the same
-#' 6 ORFs masked by `R/load_provean.R::join_provean()`.
+#' 6 ORFs masked by `R/feat_provean.R::join_provean()`.
 #'
 #' @return data.table: GENEID, PROTEINLOC, VARAA, provean_score
 load_provean_proteome <- function(path = "data/provean/provean_scores.RDS") {

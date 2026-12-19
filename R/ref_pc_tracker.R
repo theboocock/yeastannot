@@ -1,6 +1,4 @@
-## annotation_pc_tracker.R
-##
-## Functions for running and organising the predictCoding() pipeline.
+## Running and organising the predictCoding() pipeline.
 ##
 ## 1. annotated_be_coding() — top-level: run predictCoding on CBE data
 ## 2. organize_pc()         — group by gUID, collapse/flag conflicts
@@ -344,12 +342,10 @@ annotated_be_coding <- function(cbe_data_in, reference = NULL, assignment = c("c
   .t <- function(msg) message(sprintf("[annotated_be_coding] %s  (%.1fs)", msg, proc.time()[["elapsed"]]))
   t0 <- proc.time()[["elapsed"]]
 
-  ## REFERENCE COMES FROM THE PACKAGE, NOT THE CALLER'S WORKING DIRECTORY.
-  ## This used to import.gff3("data/yeast_ref/...") and, if the TxDb was absent,
-  ## saveDb() one into whoever called it. Both resolve relative to getwd(), so the
-  ## function could only run from the pipeline repo, and its failure mode from
-  ## anywhere else was to silently grow a data/ tree there. yeast_reference()
-  ## reads inst/extdata and never writes.
+  ## The reference comes from the package, not from the caller's working directory.
+  ## Resolving the GFF and TxDb relative to getwd() would tie this function to the
+  ## pipeline repo, and its failure mode anywhere else is to silently grow a data/
+  ## tree there. yeast_reference() reads inst/extdata and never writes.
   if (is.null(reference)) reference <- yeast_reference()
   sacCer3   <- reference$genome
   gff_yeast <- reference$gff
@@ -452,7 +448,7 @@ annotated_be_coding <- function(cbe_data_in, reference = NULL, assignment = c("c
       df[[nm]] <- NA
     }
   }
-  ## THE JOIN KEYS NEED THE SAME GUARD, and as character rather than logical NA.
+  ## The join keys need the same guard, and as character rather than logical NA.
   ## GENEID only exists if predictCoding() returned something, and nearest_GENEID
   ## only if there were noncoding variants. An input that is entirely one or the
   ## other therefore reaches the gene_alias_map joins below missing a key column,
@@ -487,7 +483,7 @@ annotated_be_coding <- function(cbe_data_in, reference = NULL, assignment = c("c
     ) %>%
     dplyr::select(-dplyr::any_of("nearest_ALIAS"))
   .t(sprintf("done — total %.1fs", proc.time()[["elapsed"]] - t0))
-  ## THE CODING COLUMNS ARE PART OF THE CONTRACT EVEN WHEN NOTHING IS CODING.
+  ## The coding columns are part of the contract even when nothing is coding.
   ## REFCODON, VARCODON, the three *.delta list-columns and PROTEINLOC only exist
   ## if predictCoding() returned rows. An all-noncoding input -- a promoter set, an
   ## ncRNA set, a single intergenic variant -- produces none, and the assertion
@@ -639,12 +635,12 @@ build_assignment_bodies <- function(gene_gr, cds_bounds) {
 #' @param n_nearest Number of nearest genes per variant (default 1)
 #' @return data.table with non-coding variants + nearest GENEID + distance
 ## promoter_upstream_bp matches the 250 bp cut that splits promoter from
-## upstream_distal in noncoding_subset. It was 500, which agreed with nothing:
-## the flag it sets (promoter_candidate) is read by no analysis, so the two
-## windows had drifted apart unnoticed.
+## upstream_distal in noncoding_subset. Keep the two in step: the flag this one
+## sets (promoter_candidate) is read by no analysis, so a disagreement between
+## them would go unnoticed.
 #' @param assignment Which bodies to measure distance against. `"cds"` (default)
-#'   excludes UTRs, see build_assignment_bodies(). `"gene"` is the pre-2026-10-21
-#'   behaviour, kept so the shipped manuscript numbers stay reproducible.
+#'   excludes UTRs, see build_assignment_bodies(). `"gene"` is the older rule,
+#'   kept so the shipped manuscript numbers stay reproducible.
 find_nearest_genes <- function(gr, pc, txdb, gff_yeast, yeast_utrs = NULL, promoter_upstream_bp = 250L, n_nearest = 1,
                                assignment = c("cds", "gene")) {
   assignment <- match.arg(assignment)
@@ -671,10 +667,10 @@ find_nearest_genes <- function(gr, pc, txdb, gff_yeast, yeast_utrs = NULL, promo
   five_utr_gr <- if (!is.null(yeast_utrs)) c(yeast_utrs$five_prime, imputed_utrs$five_prime) else imputed_utrs$five_prime
   three_utr_gr <- if (!is.null(yeast_utrs)) c(yeast_utrs$three_prime, imputed_utrs$three_prime) else imputed_utrs$three_prime
 
-  ## ASSIGNMENT BODIES ARE NOT THE GEOMETRY. Distance is measured against
+  ## Assignment bodies are not the geometry. Distance is measured against
   ## `assign_gr`, which under the default "cds" rule has every CDS-bearing gene
   ## shrunk to its CDS. Everything downstream (gene_start, gene_end, the
-  ## upstream/downstream call) still uses the TRUE gene span from `gene_meta`
+  ## upstream/downstream call) still uses the true gene span from `gene_meta`
   ## below, so the only thing that changes is which gene a variant is attributed
   ## to, not where it is judged to sit relative to that gene.
   assign_gr <- if (assignment == "cds") build_assignment_bodies(gene_gr, cds_bounds) else gene_gr
@@ -732,7 +728,7 @@ find_nearest_genes <- function(gr, pc, txdb, gff_yeast, yeast_utrs = NULL, promo
   if (!is.null(five_utr_gr)) {
     five_utr_ov <- GenomicRanges::findOverlaps(noncoding_gr, five_utr_gr, ignore.strand = TRUE)
     if (length(five_utr_ov) > 0) {
-      ## PROVENANCE TRAVELS WITH THE HIT. 1,402 of 6,613 genes have no annotated
+      ## Provenance travels with the hit. 1,402 of 6,613 genes have no annotated
       ## UTR and get a constant-width interval pasted at the CDS boundary (199 bp
       ## at the 5' end, 241 bp at the 3'). Without this column a measured UTR and
       ## a fixed window are indistinguishable downstream, and five_prime_UTR is the
@@ -817,11 +813,11 @@ find_nearest_genes <- function(gr, pc, txdb, gff_yeast, yeast_utrs = NULL, promo
       )
     )
 
-  ## five_prime_UTR_intron IS NOT A CLASS. It carried 5 variants of 66,385 in the
-  ## shipped table, which is a rounding error reported as a category and a row in
-  ## every per-class table. It is an intron, and it is folded into one. The GFF
-  ## distinction is kept upstream in build_gene_intron_ranges() for anyone who
-  ## wants it; it just stops being a reporting bucket.
+  ## five_prime_UTR_intron is not a class of its own. It carried 5 variants of
+  ## 66,385 in the shipped table, which is a rounding error reported as a category
+  ## and a row in every per-class table. It is an intron, and it is folded into one.
+  ## The GFF distinction is kept upstream in build_gene_intron_ranges() for anyone
+  ## who wants it; it just stops being a reporting bucket.
   result$noncoding_class[result$noncoding_class %in% "five_prime_UTR_intron"] <- "intron"
 
   ## One resolved provenance column, picked by the class the variant actually got.

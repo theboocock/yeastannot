@@ -1,5 +1,3 @@
-## load_pwm_delta.R
-##
 ## Per-variant directional Δ-PWM features from YeTFaSCo expert PWMs (244 motifs).
 ## For each vcf_id, scores all length-w subwindows containing the variant
 ## position on both strands for REF and ALT alleles, then summarises:
@@ -9,15 +7,13 @@
 ##   pwm_loss_tf / gain_tf which motif carried it
 ##   pwm_n_hits            number of motifs with REF score above p<1e-4 threshold
 
-## LAZY, not a constant. This was a top-level `PWM_DIR <- "data/yetfasco/..."`,
-## which is fine for a literal but not for a call: R sources R/*.R alphabetically,
-## so feat_pwm_delta.R runs before ref_front_door.R defines ya_extdata(), and a
-## top-level call to it fails the whole package load. Defaults are evaluated when
-## the function runs, which is after everything is defined.
+## A function, not a top-level constant. R sources R/*.R alphabetically, so this
+## file runs before ref_front_door.R defines ya_extdata(), and a top-level call to
+## it would fail the whole package load. Defaults are evaluated when the function
+## runs, which is after everything is defined.
 pwm_dir <- function() ya_extdata("yetfasco_1.02", "ALIGNED_ENOLOGO_FORMAT_PWMS")
-## Lazy, for the same reason pwm_dir() is: R sources R/*.R alphabetically, so
-## feat_* runs before ref_front_door.R defines ya_cache(), and a top-level call
-## to it fails the whole package load.
+## A function for the same reason pwm_dir() is: ya_cache() is not defined yet
+## when this file is sourced.
 pwm_thresh_cache    <- function() ya_cache("pwm_thresholds.qs")
 pwm_delta_snv_cache <- function() ya_cache("pwm_delta_snv.qs")
 pwm_delta_mnv_cache <- function() ya_cache("pwm_delta_mnv.qs")

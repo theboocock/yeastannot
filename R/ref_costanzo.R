@@ -51,9 +51,9 @@ load_costanzo <- function(
 
   # Impute: TS-allele genes (essential, measured at semi-permissive temp) and
   # genes missing from the dataset both get the global min observed fitness as
-  # a "this gene's deletion is severely fitness-deficient" prior. This used to
-  # live in each modeling script's prep(); now centralized so cbe_df has
-  # ready-to-use Costanzo features without per-script imputation.
+  # a "this gene's deletion is severely fitness-deficient" prior. It is done here
+  # rather than in each modelling script, so the Costanzo features arrive ready
+  # to use.
   ypd_min <- min(per_gene$costanzo_ypd_fitness[!per_gene$costanzo_is_ts_allele],
                  na.rm = TRUE)
   gal_min <- min(per_gene$costanzo_gal_fitness[!per_gene$costanzo_is_ts_allele],

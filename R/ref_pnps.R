@@ -1,5 +1,3 @@
-## stats_pnps.R
-##
 ## Compute gene-level pN/pS from 1002-genomes variants annotated by VEP.
 ##
 ## pN = (count of nonsynonymous segregating variants) / (nonsynonymous sites)

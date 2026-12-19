@@ -1,5 +1,3 @@
-## load_foldx.R
-##
 ## Load FoldX ΔΔG results and join to cbe_data_annot_id.
 ##
 ## Canonical output: results/foldx/foldx_ddg_all.tsv

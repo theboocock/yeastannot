@@ -1,5 +1,3 @@
-## load_human_yeast_variant_maps.R
-##
 ## Loaders for human-yeast conserved variant maps:
 ##   - obtain_yeast_variant_maps()      — load conserved yeast-human sites (internal)
 ##   - load_human_yeast_variant_map()   — load human-yeast variant map (internal)

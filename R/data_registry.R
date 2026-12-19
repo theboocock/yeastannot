@@ -1,15 +1,15 @@
 ## Registry of the data artifacts this package can hand out.
 ##
-## DECLARATIVE ON PURPOSE. Each artifact is a row, not a function. When this
+## Declarative on purpose. Each artifact is a row, not a function. When this
 ## package is split into smaller ones, splitting the data layer is moving rows
 ## between registries; no call site changes, because callers only ever name the
 ## artifact. That is the whole reason access goes through be_data() rather than
 ## through paths.
 ##
-## TIERS decide which root an artifact resolves under, and are the seam the split
+## Tiers decide which root an artifact resolves under, and are the seam the split
 ## will follow:
 ##
-##   screen     derived from ONE screen -- this library, this induction. Moves
+##   screen     derived from one screen -- this library, this induction. Moves
 ##              with the analysis that reports it. Root: be_data_root("screen").
 ##   reference  generic to S. cerevisiae and reusable by any screen: the genome,
 ##              its annotation, conservation, alignments. Shared, never copied.

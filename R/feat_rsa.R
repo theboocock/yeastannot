@@ -1,5 +1,3 @@
-## load_rsa.R
-##
 ## Load per-residue Relative Solvent Accessibility (RSA) from AlphaFold2
 ## structures (via DSSP) and join to cbe_data_annot_id.
 ##
